@@ -19,11 +19,11 @@ Everything the card shows, when it shows it, and every option. The visual editor
 | --- | --- |
 | Notification | Title and message as plain text, with the message's first picture as the icon. A tap follows its first Markdown link to a web page or a Home Assistant path. |
 | Update | The new version, and the progress while it installs. Admins get an **Install** button where the update supports it. |
-| Repair | Home Assistant's own title, and the version in which something stops working. A tap opens the repairs page. |
+| Repair | Home Assistant's own title, and the version in which something stops working, or else the integration's name. A tap opens the repairs page. |
 
 ### Entities
 
-The card takes the first row of this table that fits an entity. `type` picks one by hand.
+The card takes the first row of this table that fits an entity. `type` picks one by hand, and `attribute` without a `type` picks the attribute row.
 
 | Entity and its `type` | When it shows |
 | --- | --- |
@@ -33,7 +33,7 @@ The card takes the first row of this table that fits an entity. `type` picks one
 | Update, `update` | While an update is available. |
 | Alarm panel, `alarm` | While it's triggered, pending or arming. |
 | Alert, `alert` | While it's on. |
-| Timer, `timer` | While it runs, counting down by the second, or while it's paused. Buttons pause, restart and cancel it. |
+| Timer, `timer` | While it runs, counting down by the second, or while it's paused. Buttons pause, resume and cancel it. |
 | Entity with an attribute holding a `name` or `title` plus a `description`, `summary` or picture, `attribute` | In any state, like the recipe in the pictures. It comes back when its text changes. |
 | Event, `event` | For a day after it fires. Its picture, or that of a camera or image on its device, becomes the icon. |
 | Person or device tracker, `presence` | For an hour after it arrives in a zone or leaves one, with the zone on a badge. The moves come from Home Assistant's history, so a restart is no move. |
