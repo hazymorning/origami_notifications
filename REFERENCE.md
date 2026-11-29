@@ -55,7 +55,7 @@ Critical entries pulse red and come first, and warnings turn orange. Everything 
 | Level | Entries |
 | --- | --- |
 | Critical | A binary sensor for smoke, gas, carbon monoxide, moisture, heat or safety while it's on. A triggered alarm panel, a siren that's on, and critical repairs and errors. A DWD warning from level 3, and a severe or extreme one of NINA, Meteoalarm and the like. |
-| Warning | A binary sensor for a problem, tamper, battery or sound. A pending or arming alarm panel, an alert, a jammed lock, and a vacuum or mower with an error. A low battery, the other repairs, and weather warnings that are neither critical nor minor. Rain while a window is open. |
+| Warning | A binary sensor for a problem, tamper, battery or sound. A pending or arming alarm panel, an alert, a jammed lock, and a vacuum or mower with an error. A low battery and the other repairs. DWD warnings below level 3, and moderate ones of NINA, Meteoalarm and the like. Rain while a window is open. |
 
 ### Before and after
 
@@ -72,7 +72,7 @@ entities:
 
 ### Conditions
 
-With `visibility`, an entity shows only while all its conditions hold. A condition without an entity checks the entry's own. Conditions from automations, like `sun` or `template`, work too, and Home Assistant checks them. A plain entity or a battery with conditions shows whenever they hold, whatever its state.
+With `visibility`, an entity shows only while all its conditions hold. A condition without an entity checks the entry's own. Conditions from automations, like `sun` or `template`, work too, and Home Assistant checks them. A `time` condition takes the dashboard's form, with `weekdays`. A plain entity or a battery with conditions shows whenever they hold, unless it's unknown or unavailable.
 
 ```yaml
 entities:
@@ -85,7 +85,7 @@ entities:
 
 ### Shared rows
 
-Two or more binary sensors of one device class that are on share one row, like "3 windows open". It names their areas, or else the sensors, up to four and then "+2". Low batteries share a row the same way, and so do people who arrive at the same place or leave. An entry with its own picture, `tap_action` or `actions` keeps its own row. A shared row counts once, and a tap on it opens nothing.
+Two or more binary sensors of one device class that are on share one row, like "3 windows open". It names their areas, or else the sensors, up to four and then "+2". Low batteries share a row the same way. A sensor or battery with its own picture, `tap_action` or `actions` keeps its own row. People who arrive at the same place or leave always share one. A shared row counts once, and a tap on it opens nothing.
 
 ## The card
 
