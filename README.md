@@ -52,7 +52,7 @@ Smoke, a leak or a triggered alarm turns the card red and holds it there. Warnin
 
 <img width="800" alt="The open card in light and dark mode with a water leak, a notification, a pizza timer, a recipe and rain" src="https://raw.githubusercontent.com/hazymorning/origami_notifications/main/images/list.webp">
 
-A tap opens the list with every entry and its buttons, like **Pause** on a timer. The cross dismisses an entry until it changes or happens again.
+A tap opens the list with every entry and its buttons, like **Pause** on a timer. With a single entry, the tap opens that entry instead. The cross dismisses an entry until it changes or happens again, and a low battery until it's charged.
 
 ## Recipes
 
