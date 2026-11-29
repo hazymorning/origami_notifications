@@ -11,11 +11,11 @@
 
 Origami Notifications is a notification card for Home Assistant. It shows one thing at a time, like a door that's still open, a running timer or rain later today. When nothing needs attention, the card hides.
 
-Home Assistant's own notifications, updates and repairs show up without any setup. For everything else, pick the entities to watch, and the card decides when each one is worth showing.
+Home Assistant's own notifications and updates show up without any setup, and admins also see repairs. For everything else, pick the entities to watch, and the card shows each one only while it matters.
 
 [![Open Origami Notifications in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hazymorning&repository=origami_notifications&category=plugin)
 
-[Get started](#get-started) · [The card](#the-card) · [Examples](#examples) · [Reference](REFERENCE.md)
+[Get started](#get-started) · [Using the card](#using-the-card) · [Examples](#examples) · [Reference](REFERENCE.md)
 
 ## Get started
 
@@ -24,7 +24,7 @@ Home Assistant's own notifications, updates and repairs show up without any setu
 
 <br>
 
-Origami Notifications needs Home Assistant 2026.4 or newer. Download it in HACS with the button above and reload the page. If HACS asks to add the repository first, select **Add**.
+Origami Notifications needs Home Assistant 2026.4 or newer. Open it in HACS with the button above. If HACS asks to add the repository, select **Add**. Then select **Download** and reload the page.
 
 Without HACS, copy [`dist/origami-notifications.js`](https://github.com/hazymorning/origami_notifications/blob/main/dist/origami-notifications.js) to `/config/www`. Then add `/local/origami-notifications.js` as a **JavaScript module** under [Resources](https://my.home-assistant.io/redirect/lovelace_resources/) and reload the page.
 
@@ -37,23 +37,23 @@ Without HACS, copy [`dist/origami-notifications.js`](https://github.com/hazymorn
 
 Edit a dashboard, add the **Origami Notifications** card and pick the entities to watch. The card can also watch every entity that has a certain label.
 
-Everything can be set up in the visual editor, except for extra buttons, which go in YAML. The card can be as narrow as half a section, or a quarter with `vertical: true`.
+Everything can be set up in the visual editor, except for extra buttons, which go in YAML.
 
 </details>
 
-## The card
+## Using the card
 
 <img alt="The open card in light and dark mode, with a water leak, a finished laundry notification, a pizza timer with Pause and Cancel, and rain from 15:00" src="https://raw.githubusercontent.com/hazymorning/origami_notifications/main/images/list.webp">
 
-The card rotates through everything that needs attention, 8 seconds per entry, and a swipe moves it along by hand. The ring around the icon fills up until the next entry, and the badge shows how many there are.
+The card rotates through everything that needs attention, 8 seconds per entry. A swipe moves to the next or previous one. The ring around the icon fills up until the next entry, and the badge shows how many there are.
 
-A tap opens the list. Each entry has its time, a cross to dismiss it and buttons where they make sense, like **Pause** for a timer. With just one entry, a tap opens that entry instead.
+A tap opens the list. Each entry has its time, buttons where they make sense, like **Pause** for a timer, and usually a cross to dismiss it. If there's only one thing in the list, a tap opens it directly.
 
-Smoke, a water leak or a triggered alarm turns the card [red](REFERENCE.md#colors), and it stays on that entry. Warnings, such as rain while a window is open, are orange. A [dismissed](REFERENCE.md#dismissing) entry stays away until it changes or happens again.
+Smoke, a water leak or a triggered alarm turns the card [red](REFERENCE.md#colors), and it then shows only critical entries. Warnings, such as rain while a window is open, are orange. A [dismissed](REFERENCE.md#dismissing) entry stays hidden until it changes or happens again. A low battery stays hidden until it's been charged.
 
 ## Examples
 
-Each example is a complete card for the code editor, and only the entity IDs need changing. The [reference](REFERENCE.md) covers every option.
+Each example is a complete card. Paste it into the code editor and change the entity IDs. The [reference](REFERENCE.md) covers every option.
 
 <details>
 <summary><b>Everything with a label</b></summary>
@@ -98,7 +98,7 @@ entities:
 
 <br>
 
-Two open windows share one row that names their rooms, and rain turns orange while a window is open. The doorbell shows the camera's picture for 10 minutes, with a button to open the door. Anyone who comes or goes shows up for an hour.
+Two open windows share one row that names their rooms, and the rain warning turns orange while a window is open. The doorbell shows the camera's picture for 10 minutes, with a button to open the door. Anyone who comes or goes shows up for an hour.
 
 ```yaml
 type: custom:origami-notifications
@@ -172,7 +172,7 @@ audience:
 
 <br>
 
-Instead of hiding, the card stays when there's nothing to report. After any entries, it shows Anna, the next sunrise, the weather and the next family event. The attic temperature only appears above 28 °C.
+This card stays visible even when there's nothing to report. Anna, the next sunrise, the weather and the next family event show after any entries. The attic temperature only appears above 28 °C.
 
 ```yaml
 type: custom:origami-notifications
@@ -196,4 +196,4 @@ infos:
 
 </details>
 
-Something not showing up as expected? [Troubleshooting](REFERENCE.md#troubleshooting) covers the usual causes.
+[Troubleshooting](REFERENCE.md#troubleshooting) lists the usual reasons something doesn't show up.
