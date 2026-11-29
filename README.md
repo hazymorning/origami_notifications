@@ -9,7 +9,7 @@
 
 <img alt="Origami Notifications in every size, with a recipe, a pizza timer, an oven, a door, smoke and a robot vacuum in light mode, and rain, a bath, the weather, a window, a garage and a leak in dark mode" src="https://raw.githubusercontent.com/hazymorning/origami_notifications/main/images/hero.webp">
 
-Origami Notifications is a Home Assistant card for whatever needs attention right now. An open door, a running timer or rain on its way shows while it matters, and the card steps aside when all is quiet.
+Origami Notifications is a Home Assistant card for whatever needs attention right now. An open door, a running timer or rain on its way shows while it matters. When all is quiet, the card folds away.
 
 [![Open Origami Notifications in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hazymorning&repository=origami_notifications&category=plugin)
 
@@ -36,7 +36,7 @@ Without HACS, copy [`dist/origami-notifications.js`](https://github.com/hazymorn
 1. Edit a dashboard and add the **Origami Notifications** card.
 2. Pick the entities to watch, or a label that marks them.
 
-Notifications and updates need no setup, and admins also see repairs. The visual editor covers every option except `actions`, which go in YAML.
+Home Assistant's notifications and updates need no setup. Admins also see repairs. The visual editor covers every option except `actions`, which go in YAML.
 
 </details>
 
@@ -44,26 +44,26 @@ Notifications and updates need no setup, and admins also see repairs. The visual
 
 <img width="800" alt="The card in light and dark mode with a pizza timer, rain while a window is open, a water leak and the current weather" src="https://raw.githubusercontent.com/hazymorning/origami_notifications/main/images/states.webp">
 
-The card shows one entry at a time and turns every 8 seconds, or with a swipe. The ring around the icon fills until the next turn, and the badge counts the entries.
+The card shows one entry at a time and turns to the next every 8 seconds, or with a swipe. The ring around the icon fills until then. The badge counts the entries.
 
-Each entity knows when it matters. A door shows while it's open, a timer while it runs and the bins from noon the day before. Whatever just happened takes over right away.
+Each entity shows when it [matters](REFERENCE.md#entities). A door shows while it's open, a timer while it runs and bin day from noon the day before. Whatever just happened takes over right away.
 
-Smoke, a leak or a triggered alarm turns the card red and holds it there. Warnings like rain with a window open turn orange.
+Smoke, a leak or a triggered alarm [pulses red](REFERENCE.md#how-urgent) and stays on the card. Warnings, like rain with a window open, show in orange.
 
 <img width="800" alt="The open card in light and dark mode with a water leak, a notification, a pizza timer, a recipe and rain" src="https://raw.githubusercontent.com/hazymorning/origami_notifications/main/images/list.webp">
 
-A tap opens the list with every entry and its buttons, like **Pause** on a timer. With a single entry, the tap opens that entry instead. The cross dismisses an entry until it changes or happens again, and a low battery until it's charged.
+A tap opens the list with every entry and its buttons, like **Pause** on a timer. With a single entry, the tap opens that entry instead. The cross [dismisses](REFERENCE.md#dismissing) an entry until it changes or happens again. A low battery stays dismissed until it's charged.
 
 ## Recipes
 
-Each recipe is a whole card for the code editor.
+Each recipe is a complete [card](REFERENCE.md#options) for the code editor.
 
 <details>
 <summary><b>The whole house at a glance</b></summary>
 
 <br>
 
-Every entity labelled Notify is watched, and the card works out what each one is. The weather warns of rain, snow and frost, and every low battery joins in.
+The card watches every entity labelled Notify and works out what each one is. The weather warns of rain, snow and frost. Every low battery shows too.
 
 ```yaml
 type: custom:origami-notifications
@@ -79,14 +79,14 @@ batteries: true
 
 <br>
 
-Timers count down by the second, with buttons to pause or cancel in the list. The oven counts down to its finish time, the dishwasher only in its last 10 minutes.
+Timers count down by the second, with buttons to pause or cancel in the list. The oven counts down to its finish time. The dishwasher shows for its last 10 minutes.
 
 ```yaml
 type: custom:origami-notifications
 entities:
   - timer.pizza
   - timer.pasta
-  - entity: sensor.oven_finish_time
+  - entity: sensor.oven_program_finish_time
     name: Oven
   - entity: sensor.dishwasher_remaining_time
     name: Dishwasher
@@ -97,11 +97,11 @@ entities:
 </details>
 
 <details>
-<summary><b>The front door</b></summary>
+<summary><b>Coming and going</b></summary>
 
 <br>
 
-Two open windows share a row named after their rooms. Rain ahead turns orange while a window is open. The doorbell shows the camera's picture for 10 minutes, with a button for the door. Whoever comes or goes shows for an hour.
+Two open windows share a row named after their rooms. Rain ahead turns orange while a window is open. The doorbell shows the camera's picture for 10 minutes, with a button that asks before it opens the door. Whoever comes or goes shows for an hour.
 
 ```yaml
 type: custom:origami-notifications
@@ -121,6 +121,7 @@ entities:
           perform_action: lock.open
           target:
             entity_id: lock.front_door
+          confirmation: true
 ```
 
 </details>
@@ -130,7 +131,7 @@ entities:
 
 <br>
 
-The next event shows two hours ahead, chores from their due day and the bins from noon the day before. The phone's alarm shows in the 12 hours before it rings.
+The next event shows 2 hours ahead, chores from their due day and the bins from noon the day before. The phone's alarm shows in the 12 hours before it rings.
 
 ```yaml
 type: custom:origami-notifications
@@ -150,7 +151,7 @@ entities:
 
 <br>
 
-Smoke, gas, a leak, a triggered alarm and severe weather warnings make the card pulse red. Only Anna sees updates, and the kids don't see the weather warnings.
+Smoke, gas, a leak, a triggered alarm and severe weather warnings make the card pulse red. Only Anna sees updates. Ben and Mia don't see the weather warnings.
 
 ```yaml
 type: custom:origami-notifications
@@ -159,11 +160,11 @@ entities:
   - binary_sensor.boiler_gas
   - binary_sensor.bathroom_leak
   - alarm_control_panel.home
-  - sensor.weather_warnings
+  - sensor.berlin_current_warning_level
 audience:
   updates:
     only: [person.anna]
-  sensor.weather_warnings:
+  sensor.berlin_current_warning_level:
     except: [person.ben, person.mia]
 ```
 
@@ -174,7 +175,7 @@ audience:
 
 <br>
 
-The card stays when all is quiet. After the entries, it turns through Anna, the sunrise, the weather now and ahead, and the next family event. The attic shows only above 28 degrees.
+The card stays when all is quiet. After the entries, its [infos](REFERENCE.md#infos) show Anna, the sunrise, the weather now and ahead, and the next family event. The attic shows only above 28 °C.
 
 ```yaml
 type: custom:origami-notifications
@@ -207,7 +208,7 @@ infos:
 
 <img width="800" alt="The card in different sizes in light and dark mode, with a recipe picture, a pizza timer, an oven, an open door, smoke and a robot vacuum" src="https://raw.githubusercontent.com/hazymorning/origami_notifications/main/images/sizes.webp">
 
-The card can shrink to half a section's width, or a quarter with `vertical: true`. In a sections view's footer, it stays at the bottom and takes at most a quarter of the screen. It follows the theme, here [Origami](https://github.com/hazymorning/origami), and looks like a tile card with the default one.
+The card can shrink to half a section's width, or a quarter with `vertical: true`. In a sections view's footer, it stays at the bottom, at most a quarter of the screen high. It follows the theme, here [Origami](https://github.com/hazymorning/origami). With the default theme, it looks like a tile card.
 
 </details>
 
