@@ -139,7 +139,7 @@ Every card and tab in one browser shares these dismissals. Another browser or th
 
 ## Weather
 
-With a weather entity under `weather`, the card warns before the weather turns. It needs an hourly or twice daily forecast, and a daily one gives nothing.
+With a weather entity under `weather`, the card warns before the weather turns. It needs an hourly or twice daily forecast to warn ahead. With a daily one, it only speaks up while it rains and a window is open.
 
 | Entry | When it shows |
 | --- | --- |
@@ -199,7 +199,7 @@ audience:
 | `batteries` | All batteries |
 | An entity ID | That entity. The ID of the `weather` entity covers its rain and frost. |
 
-The card knows people by the user linked to them under [People](https://my.home-assistant.io/redirect/people/). A user without a linked person sees nothing under `only`. The rules leave infos alone, which a `user` condition can hide instead. They only change this card, not what people see elsewhere in Home Assistant.
+The card knows people by the user linked to them under [People](https://my.home-assistant.io/redirect/people/). A user without a linked person sees nothing under `only`. The rules leave the entities under `infos` alone, which a `user` condition can hide instead. The infos that `hide_when_empty: false` adds follow the rules. They only change this card, not what people see elsewhere in Home Assistant.
 
 ## Options
 
@@ -285,7 +285,7 @@ css: |
 | `--origami-row-tile` | `40px` | The size of the icon area in the list |
 | `--origami-radius` | theme, `8px` | The corner radius of the rows |
 | `--origami-card-bg`, `--origami-row-bg` | theme, none | The card's and the rows' background |
-| `--origami-hover`, `--origami-focus` | light tint, theme | The hover tint and the keyboard focus ring |
+| `--origami-hover`, `--origami-focus` | light tint, theme | The hover tint and the keyboard focus ring in the list. The closed card takes both from the entry's color. |
 | `--origami-pulse-opacity` | `0.3` | How strongly the card pulses while an entry is critical. This also works in a theme. |
 | `--origami-max-height` | none | The tallest the card and its dialog get, set on `:host`. A longer list scrolls inside. It's `25dvh` in the footer and `70vh` in the dialog. This also works in a theme. |
 | `--origami-bg-opacity`, `--origami-bg-blur` | `0.22` (`0.32` dark), `24px` | The opacity and blur of the background picture. These also work in a theme. Reduced transparency or more contrast in the system hides the picture. |
@@ -313,7 +313,7 @@ css: |
 
 **An entity from the label ignores its options.** Options need the entity under `entities` too.
 
-**A rule under `audience` does nothing.** Rules don't apply while the dashboard is edited, and they leave infos alone.
+**A rule under `audience` does nothing.** Rules don't apply while the dashboard is edited, and they leave the entities under `infos` alone.
 
 **A dismissed entry still shows on another device.** Only notifications, repairs and an admin's updates are dismissed everywhere. Everything else stays dismissed in one browser.
 
