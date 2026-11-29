@@ -95,13 +95,13 @@ The closed card shows one entry or info at a time. A ring around the icon fills 
 | --- | --- |
 | Turning | Every 8 seconds, the text slides up and blurs as the next one springs in. `rotate` sets the seconds and `slide: side` the direction. With `rotate: 0`, there's no ring and no turning on its own, but a new first entry still shows. |
 | Order | Critical entries come first. The rest follow by time, closest to now first, and infos come last in their order. |
-| Something new | A new entry timed within 2 minutes of now, like a door that just opened, takes over right away. Screen readers read it out. Nothing counts as new when the page loads. |
+| Something new | A new entry timed within 2 minutes of now, like a door that just opened, takes over right away. Screen readers read it out. Entities that are already on when the page loads don't count, but a notification from the last 2 minutes does. |
 | Critical entries | The card pulses red and turns only through critical entries, while the infos wait. The list still shows everything. |
 | Many changes at once | The card shows the latest change once the entry on show has had 2 seconds. So a burst of changes shows as one. |
 | Long text | A line that doesn't fit scrolls sideways after a short pause. The turn waits for it, up to 10 seconds. |
 | Pauses | The card doesn't turn while it's pressed, while its list is open, or while the card or its browser tab is out of sight. Hovering doesn't pause it. |
 | Reduced motion in the system | The card changes without sliding, long lines don't scroll, and a critical card stays red without pulsing. |
-| Nothing to show | The card folds away until the next entry. Infos keep it, and so does `hide_when_empty: false`. While the dashboard is edited, it always shows, nothing moves and `audience` doesn't apply. |
+| Nothing to show | The card folds away until the next entry. Infos keep it, and so does `hide_when_empty: false`. While the dashboard is edited, it always shows, turns without sliding, and ignores `audience`. |
 
 | Gesture | What happens |
 | --- | --- |
