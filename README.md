@@ -46,13 +46,13 @@ Home Assistant's notifications and updates need no setup. Admins also see repair
 
 The card shows one entry at a time and turns to the next every 8 seconds, or with a swipe. The ring around the icon fills until then. The badge counts the entries.
 
-Each entity shows when it [matters](REFERENCE.md#entities). A door shows while it's open, a timer while it runs and bin day from noon the day before. Whatever just happened takes over right away.
+Each entity shows when it [matters](REFERENCE.md#entities). A door shows while it's open, a timer while it runs and the bins from noon the day before. Whatever just happened takes over right away.
 
-Smoke, a leak or a triggered alarm [pulses red](REFERENCE.md#how-urgent) and stays on the card. Warnings, like rain with a window open, show in orange.
+Smoke, a leak or a triggered alarm [pulses red](REFERENCE.md#how-urgent). The card then stays on it. Warnings, like rain with a window open, show in orange.
 
 <img width="800" alt="The open card in light and dark mode with a water leak, a notification, a pizza timer, a recipe and rain" src="https://raw.githubusercontent.com/hazymorning/origami_notifications/main/images/list.webp">
 
-A tap opens the list with every entry and its buttons, like **Pause** on a timer. With a single entry, the tap opens that entry instead. The cross [dismisses](REFERENCE.md#dismissing) an entry until it changes or happens again. A low battery stays dismissed until it's charged.
+A tap opens the list with every entry and its buttons, like **Pause** on a timer. With a single entry and no infos, the tap opens that entry instead. The cross [dismisses](REFERENCE.md#dismissing) an entry until it changes or happens again. A low battery stays dismissed until it's charged.
 
 ## Recipes
 
