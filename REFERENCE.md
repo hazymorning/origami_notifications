@@ -1,59 +1,65 @@
 # Origami Notifications reference
 
-Everything the card shows, when it shows it, and every option. The visual editor covers all options except `actions`, and its code editor shows the YAML of any card.
+Everything the card shows, when it shows it, and every option. The visual editor covers all options except `actions`, and shows each field only where it applies.
 
-[What shows up](#what-shows-up) · [The card](#the-card) · [The list](#the-list) · [Weather](#weather) · [Infos](#infos) · [Who sees what](#who-sees-what) · [Options](#options) · [Styling](#styling)
+[What shows up](#what-shows-up) · [The card](#the-card) · [The list](#the-list) · [Weather](#weather) · [Infos](#infos) · [Who sees what](#who-sees-what) · [Options](#options) · [Styling](#styling) · [Good to know](#good-to-know)
 
 ## What shows up
 
-The card gathers its entries from four places.
-
 | Source | What it adds |
 | --- | --- |
-| Home Assistant | Notifications, updates, and repairs for admins, without any setup. Low batteries with `batteries: true`. |
-| `entities` and `label` | Each entity, while it matters. |
+| Home Assistant | Notifications and updates for everyone, repairs for admins, and every low battery with `batteries: true`. |
+| `entities` and `label` | Each entity while it matters. The label must sit on the entity itself, not on its device or area. |
 | `weather` | Rain, snow, hail, thunderstorms and frost before they start. |
-| `infos` | Entities that always show, after everything else. |
+| `infos` | Entities that always show after the entries, like tile cards. |
 
 ### Notifications, updates and repairs
 
 | Entry | What the card shows |
 | --- | --- |
-| Notification | The title and the message as plain text, and the message's first picture as the icon. A tap follows the message's first link. |
-| Update | The new version. Admins get an **Install** button where the update supports it, and the progress while it installs. With `updates: false`, only updates under `entities` or with the `label` show. |
-| Repair | Only for admins, with Home Assistant's own title for it. A repair that breaks something in a coming version says when. Critical repairs pulse red, the rest turn orange. A tap opens the repairs page. |
+| Notification | Title and message as plain text, with the message's first picture as the icon. A tap follows its first Markdown link to a web page or a Home Assistant path. |
+| Update | The new version, and the progress while it installs. Admins get an **Install** button where the update supports it. |
+| Repair | Home Assistant's own title, and the version in which something stops working. A tap opens the repairs page. |
 
 ### Entities
 
-The card works out what each entity is, as the first fitting kind in this table. `type` picks the kind by hand.
+The card takes the first row of this table that fits an entity. `type` picks one by hand.
 
-| Kind | Fits | When it shows |
-| --- | --- | --- |
-| `warning` | Weather warnings from DWD, NINA, Meteoalarm and other integrations with numbered or alerting attributes | Each warning as its own row until it ends. A warning for later shows right away and says when it starts. Level 3 and above, or a severe or extreme one, pulses red. The rest turn orange. |
-| `waste` | Bins from Waste Collection Schedule, as a sensor or a calendar | From noon the day before until the end of the pickup day, named after the bins. |
-| `calendar` | Calendars | While an event runs. With `before`, also that long before the next one starts. |
-| `update` | Updates | While an update is available, as above. |
-| `alarm` | Alarm panels | While triggered, which pulses red, or while pending or arming, which turns orange. |
-| `alert` | Alerts | While on, in orange. |
-| `timer` | Timers | While it runs, counting down by the second with **Pause** and **Cancel**. While paused, with the time left, **Resume** and **Cancel**. |
-| `attribute` | Entities with an attribute that holds a `name` or `title` with a `description`, `summary` or picture, like a recipe | Whatever the entity's state. The name leads, the description follows, and the picture becomes the icon. |
-| `event` | Events | For a day after it fires, or as long as `after` says. A camera or image of the same device lends its picture. |
-| `presence` | People, device trackers and zones | For an hour after an arrival or a departure, or as long as `after` says. A zone shows everyone who comes or goes. |
-| `device` | Locks, covers, valves, vacuums, lawn mowers and sirens | While Home Assistant counts it as active, like an unlocked lock or an open cover. A button locks it, closes it after asking, docks it or turns it off. |
-| `next_alarm` | The next alarm of the Android app | In the 12 hours before it rings. |
-| `countdown` | Sensors with a time | Until the time comes, rounded to the minute. With `before`, only that long before. A sensor with a duration counts down with `type: countdown`. |
-| `todo` | Only with `type: todo` | Each item on its due day or once it's overdue, with a **Done** button. With `before`, also that long before it's due. Items without a due date never show. |
-| `picture` | Only with `type: picture` | Whatever the state. The state becomes the title and the entity's picture the icon. |
-| `battery` | Battery sensors and binary sensors | At 20 % or less, or while the binary sensor says low, as in Home Assistant's maintenance view. Not while the device is charging. In orange. |
-| `generic` | Everything else | While it's on or active, or while its value is above 0. With `type: generic`, in any state except off, idle, none, 0, unknown and unavailable. |
+| Entity and its `type` | When it shows |
+| --- | --- |
+| Weather warnings from DWD, NINA, Meteoalarm and the like, `warning` | Each warning as its own row until it ends. A warning for later shows right away and says when it starts. |
+| Bins from Waste Collection Schedule, as a sensor or a calendar, `waste` | From noon the day before until the end of the pickup day, named after the bins. |
+| Calendar, `calendar` | While an event runs. With `before`, also that long before the next one. |
+| Update, `update` | While an update is available. |
+| Alarm panel, `alarm` | While it's triggered, pending or arming. |
+| Alert, `alert` | While it's on. |
+| Timer, `timer` | While it runs, counting down by the second, or while it's paused. Buttons pause, restart and cancel it. |
+| Entity with an attribute holding a `name` or `title` plus a `description`, `summary` or picture, `attribute` | In any state, like the recipe in the pictures. It comes back when its text changes. |
+| Event, `event` | For a day after it fires. Its picture, or that of a camera or image on its device, becomes the icon. |
+| Person or device tracker, `presence` | For an hour after it arrives in a zone or leaves one, with the zone on a badge. The moves come from Home Assistant's history, so a restart is no move. |
+| Zone, `presence` | For an hour after a person arrives in it or leaves it. Device trackers don't count here. |
+| Lock, cover, valve, vacuum, lawn mower or siren, `device` | While Home Assistant counts it as active, like an unlocked lock. A button locks, closes, docks or turns it off where the device supports it, and asks before closing. |
+| The Android app's next alarm, `next_alarm` | In the 12 hours before it rings. |
+| Sensor with a time, `countdown` | Until the time comes, rounded to the minute. A sensor with a duration needs `type: countdown`. |
+| To-do list, only with `type: todo` | Each item on its due day or once it's overdue, with a **Done** button where the list allows it. Items without a due date never show. |
+| Any entity, only with `type: picture` | The state as the title and the entity's picture as the icon. |
+| Battery, as a sensor or a binary sensor, `battery` | At 20 % or less unless the device's charging sensor is on, or while the binary sensor says low, as in Home Assistant's maintenance view. |
+| Anything else, `generic` | While it's on or active, or above 0. With `type: generic` or `type: picture`, in any state except off, idle, none, 0, unknown and unavailable. |
 
-A binary sensor for smoke, gas, carbon monoxide, moisture, heat or safety pulses red while it's on. One for a problem, tamper, battery or sound turns orange. So does a jammed lock, and a vacuum or mower with an error. A siren that's on pulses red.
+A to-do list without `type: todo` shows as one entry with the number of open items. A lock that asks for a code gets no button, since the card can't ask for one.
 
-A lock that asks for a code gets no button, since the card can't ask for one.
+### How urgent
+
+Critical entries pulse red and come first, and warnings turn orange. Everything else takes its entity's color as on a tile, or the one `color` sets.
+
+| Level | Entries |
+| --- | --- |
+| Critical | A binary sensor for smoke, gas, carbon monoxide, moisture, heat or safety while it's on. A triggered alarm panel, a siren that's on, and critical repairs and errors. A DWD warning from level 3, and a severe or extreme one of NINA, Meteoalarm and the like. |
+| Warning | A binary sensor for a problem, tamper, battery or sound. A pending or arming alarm panel, an alert, a jammed lock, a vacuum or mower with an error, a low battery, the other repairs and the other weather warnings except minor ones. Rain while a window is open. |
 
 ### Before and after
 
-`before` sets how long ahead an entry shows, for calendars, bins, the next alarm, countdowns and to-do lists. `after` sets how long it stays, for events, people, device trackers and zones. Both take minutes, a duration in quotes like `"1:30:00"`, or parts like `hours: 1`.
+`before` sets how long ahead an entry shows, for calendars, bins, the next alarm, countdowns and to-do lists. `after` sets how long it stays, for events, people, device trackers and zones. Both take minutes, hours and minutes in quotes like `"1:30"`, or `days`, `hours`, `minutes` and `seconds`.
 
 ```yaml
 entities:
@@ -66,9 +72,7 @@ entities:
 
 ### Conditions
 
-With `visibility`, an entity shows only while its conditions hold. These are the conditions of Home Assistant's visibility tab, and a condition without an entity checks the row's own entity. Other conditions from automations, like `sun` or `template`, are checked by Home Assistant.
-
-A plain entity with conditions shows whenever they hold, whatever its state. So a temperature can show above a mark.
+With `visibility`, an entity shows only while all its conditions hold. A condition without an entity checks the entry's own. Conditions from automations, like `sun` or `template`, work too, and Home Assistant checks them. A plain entity or a battery with conditions shows whenever they hold, whatever its state.
 
 ```yaml
 entities:
@@ -79,48 +83,45 @@ entities:
         above: 28
 ```
 
-### Groups
+### Shared rows
 
-When two or more binary sensors of one type are on, they share one row. "3 windows open" names the rooms they are in. Doors, motion sensors, leaks, low batteries and the rest work the same way. An entity with its own picture, `tap_action` or `actions` keeps its own row. People who arrive at the same place share a row that names them.
-
-### Arrivals and departures
-
-People and device trackers show where they arrived, or that they left, with their zone on a badge. The moves come from Home Assistant's history, so a restart is no move.
+Two or more binary sensors of one device class that are on share one row, like "3 windows open". It names their areas, or else the sensors, up to four and then "+2". Low batteries share a row the same way, and so do people who arrive at the same place or leave. An entry with its own picture, `tap_action` or `actions` keeps its own row. A shared row counts once, and a tap on it opens nothing.
 
 ## The card
 
-The closed card shows one entry at a time. The ring around the icon fills until the next turn, and the badge counts the entries, up to 9+.
+The closed card shows one entry or info at a time. A ring around the icon fills until the next turn, and the badge counts the entries from 2 to 9+. Infos don't count.
 
 | Detail | What happens |
 | --- | --- |
-| Turning | Every 8 seconds, the text slides up and blurs away as the next one springs in. `rotate` sets the seconds, and `rotate: 0` turns only by hand. With `slide: side`, the text slides sideways. |
+| Turning | Every 8 seconds, the text slides up and blurs as the next one springs in. `rotate` sets the seconds and `slide: side` the direction. With `rotate: 0`, there's no ring and no turning on its own, but a new first entry still shows. |
 | Order | Critical entries come first. The rest follow by time, closest to now first, and infos come last in their order. |
-| Something new | A new entry from the last 2 minutes, like a door that just opened, takes over the card at once. Screen readers read it out. |
-| Critical entries | They make the card pulse red. While one is on, the closed card only turns through critical entries, but the list and the badge still count everything. |
-| Many changes at once | The card waits until the entry on show has had 2 seconds, then shows the latest change. So a burst, like when the dashboard opens, shows as one. |
-| Long text | A line that doesn't fit scrolls sideways after a short pause, and the turn waits for it, up to 10 seconds. |
-| Pauses | The card doesn't turn while a finger rests on it, while the list is open, or while the card or its browser tab is out of sight. |
-| Reduced motion | With reduced motion turned on in the system, the card changes without sliding, long lines don't scroll, and a critical card stays red without pulsing. |
-| Nothing to show | The card folds away, and comes back with the next entry. It always shows while the dashboard is edited. `hide_when_empty: false` keeps it, see [Infos](#infos). |
+| Something new | A new entry timed within 2 minutes of now, like a door that just opened, takes over right away. Screen readers read it out. Nothing counts as new when the page loads. |
+| Critical entries | The card pulses red and turns only through critical entries, while the infos wait. The list still shows everything. |
+| Many changes at once | The card shows the latest change once the entry on show has had 2 seconds. So a burst of changes shows as one. |
+| Long text | A line that doesn't fit scrolls sideways after a short pause. The turn waits for it, up to 10 seconds. |
+| Pauses | The card doesn't turn while it's pressed, while its list is open, or while the card or its browser tab is out of sight. Hovering doesn't pause it. |
+| Reduced motion in the system | The card changes without sliding, long lines don't scroll, and a critical card stays red without pulsing. |
+| Nothing to show | The card folds away until the next entry. Infos keep it, and so does `hide_when_empty: false`. While the dashboard is edited, it always shows, nothing moves and `audience` doesn't apply. |
 
 | Gesture | What happens |
 | --- | --- |
-| Tap | The list opens. With only one entry and nothing else, the tap opens that entry instead. |
-| Swipe sideways | The card turns to the next or the previous entry. A short flick is enough. |
-| Arrow keys | They turn the focused card. Enter or Space opens it, and Escape closes the list. |
-| Hold or double tap | On an info, these run its `hold_action` and `double_tap_action`. |
+| Tap | The list opens. When the list would hold just one thing that opens something, the tap opens it right away. |
+| Swipe sideways | It turns to the next or the previous entry. A short flick is enough. |
+| Arrow keys | They turn the focused card. Enter or Space taps it, and Escape closes the list. |
+| Hold or double tap | On an info, these run its `hold_action` and `double_tap_action`. With a double tap action, every tap waits a moment. |
 
 ## The list
 
-A tap shows every entry with its time, its message and its buttons. A card narrower than 300 pixels opens the list in a dialog, which slides up from the bottom on a phone.
+A tap shows every entry with its time, message and buttons, then the infos. A card narrower than 300 pixels opens the list in a dialog instead, which slides up from the bottom on a small screen. In the footer, with a fixed height or with `--origami-max-height`, a long list scrolls inside the card.
 
-| Tap | What happens |
+| Tap on | What happens |
 | --- | --- |
-| An entry | Its entity opens. A notification follows its first link instead, a repair opens the repairs page, and a to-do item opens its list. The entity's `tap_action` takes the place of all this. |
-| An entry whose text is cut off | All of the text shows. A tap on the icon still opens the entry. |
+| An entry | Its entity opens. A notification follows its link, a repair opens the repairs page, and a to-do item opens its list. `tap_action` replaces all this, and `action: none` turns the tap off. |
+| An entry whose message is cut off | All of the text shows, and the next tap folds it again. A tap on the icon opens the entry. |
+| A shared row, or a notification without a link | Nothing opens. |
 | A button | It does what it says. Buttons from `actions` run their own `tap_action`. |
 | The cross | The entry is dismissed. |
-| **Dismiss all** | Every entry that can be dismissed goes. It shows at the foot of the list with two or more entries, and as an icon at the top of the dialog. |
+| **Dismiss all** | Every entry that can be dismissed goes, so an admin also skips every update and ignores every repair. It shows with two or more entries, at the foot of the list or as an icon at the top of the dialog. |
 
 ### Dismissing
 
@@ -128,29 +129,29 @@ A tap shows every entry with its time, its message and its buttons. A card narro
 | --- | --- |
 | A notification | It's removed for everyone. |
 | A repair | It's ignored in Home Assistant. |
-| An update | For an admin, the version is skipped in Home Assistant. For everyone else, and for updates that install themselves, it's hidden in this browser. |
-| A battery | It's hidden in this browser until the card has seen it charged and it runs low again. |
-| A group | Every entry in it is dismissed. |
-| Anything else | It's hidden in this browser until it changes or happens again. A bin comes back for the next pickup. |
+| An update | An admin skips the version in Home Assistant. Otherwise, and for updates that install themselves, it's hidden in this browser. |
+| A battery | It's hidden in this browser until the card has seen it above 20 % or charging, and it runs low again. |
+| A shared row | Every entry in it is dismissed. |
+| Anything else | It's hidden in this browser until it changes or happens again. A bin comes back for the next pickup, and a sensor with its next value. |
 | An alarm panel or an info | It can't be dismissed. |
 
-Every card in the same browser shares its dismissals, and the browser keeps the last 64.
+Every card and tab in one browser shares these dismissals. Another browser or the app keeps its own.
 
 ## Weather
 
-With a weather entity under `weather`, the card warns ahead. The weather entity needs an hourly or twice daily forecast.
+With a weather entity under `weather`, the card warns before the weather turns. It needs an hourly or twice daily forecast, and a daily one gives nothing.
 
 | Entry | When it shows |
 | --- | --- |
-| Rain, snow, hail or thunderstorms | While it's dry, up to 6 hours ahead, with the chance of rain. An hour counts as wet with a chance of 60 % or more, or 0.2 mm of rain. Snow is rain at 1 °C or less. |
+| Rain, snow, hail or thunderstorms | While it's dry, up to 6 hours ahead, with the chance of rain. An hour counts as wet with a wet condition, a chance of 60 % or more, or at least 0.2 mm or 0.01 in. Snow is a snowy hour, or a wet one at 1 °C or 34 °F and below. |
 | Frost | While it's above freezing, up to 18 hours before the first hour below 0 °C or 32 °F. It names the lowest temperature of those 18 hours. |
-| Rain with a window open | The rain entry turns orange and counts the open windows. It then also shows once the rain has started. |
+| Open windows | Rain ahead turns orange and counts the open windows. While it already rains or snows, the card says so as long as a window is open. |
 
-The card finds every window sensor in the house by itself, as a binary sensor or a cover with the window device class.
+Every window in the house counts, as a binary sensor or a cover with the window device class.
 
 ## Infos
 
-Entities under `infos` show after the entries, like a tile card that takes turns. While an info shows, the card doesn't hide.
+Entities under `infos` take turns after the entries. Each shows while its entity is available and its conditions hold, and keeps the card from folding away.
 
 ```yaml
 infos:
@@ -167,18 +168,20 @@ infos:
 
 | Entity | What the info shows |
 | --- | --- |
-| Weather | The time as the title, like Now or Tomorrow, and the weather below. With `forecast_type`, it turns through as many days or hours as `forecast_slots` says. |
-| Calendar | The next event as the title and when it starts. |
-| Person or device tracker | The zone on a badge on the picture. `show_battery` adds the battery of the phone that tracks them. |
-| Zone | The names of the people in it. |
-| Thermostat or humidifier | What it's doing on a badge, as on a tile. |
+| Weather | Now, with the weather below. With `forecast_type`, it turns through as many hours or days as `forecast_slots` says, each titled with its time. |
+| Calendar | The next event, and when it starts. |
+| Person or device tracker | The zone on a badge. With `show_battery`, the battery of the phone that tracks them. |
+| Zone | The people in it, or that no one is there. |
+| Thermostat or humidifier | What it's doing, on a badge as on a tile. |
 | Anything else | Its state, or what `state_content` asks for. |
 
-With `hide_when_empty: false`, the card stays when all is quiet. It then shows the weather from `weather` with what comes next, like this evening or tomorrow, and the next event of each calendar under `entities`.
+With a `name`, the name leads and the rest moves to the second line.
+
+With `hide_when_empty: false`, the weather from `weather` follows the entries as an info, with what comes next, like this evening or tomorrow. So does the next event of each calendar under `entities` or with the `label`, unless it shows as an entry.
 
 ## Who sees what
 
-`audience` decides who sees which entries. With `only`, just the people listed see them. With `except`, everyone else does.
+With `only`, just the people listed see a source. With `except`, everyone else does.
 
 ```yaml
 audience:
@@ -196,7 +199,7 @@ audience:
 | `batteries` | All batteries |
 | An entity ID | That entity. The ID of the `weather` entity covers its rain and frost. |
 
-The card knows people by the user linked to them under [People](https://my.home-assistant.io/redirect/people/). The rules only change this card, not what people see elsewhere in Home Assistant.
+The card knows people by the user linked to them under [People](https://my.home-assistant.io/redirect/people/). A user without a linked person sees nothing under `only`. The rules leave infos alone, which a `user` condition can hide instead. They only change this card, not what people see elsewhere in Home Assistant.
 
 ## Options
 
@@ -205,14 +208,14 @@ The card knows people by the user linked to them under [People](https://my.home-
 | Option | Default | Description |
 | --- | --- | --- |
 | `entities` | | The entities to watch, see [Entities](#entities) |
-| `label` | | Also watches every entity with this label. In YAML, it takes the label's ID. |
-| `weather` | | A weather entity for rain, snow and frost ahead, see [Weather](#weather) |
+| `label` | | Also watches every entity with this label. In YAML, it takes the label's ID, like `notify`. These entities take options only when they're listed under `entities` too. |
+| `weather` | | A weather entity that warns ahead, see [Weather](#weather) |
 | `infos` | | Entities that show after the entries, see [Infos](#infos) |
 | `updates` | `true` | Shows every available update. `false` shows only the updates under `entities` or with the `label`. |
 | `repairs` | `true` | Shows repairs to admins. `false` hides them. |
-| `batteries` | `false` | `true` shows every low battery of the house. Otherwise only the batteries under `entities` or with the `label` show. |
-| `hide_when_empty` | `true` | Hides the card when there is nothing to show. `false` keeps it, with the weather and the next events. |
-| `vertical` | `false` | `true` puts the icon above the text, as on a tile card. In a sections view, the card can then be 3 columns wide instead of 6. |
+| `batteries` | `false` | `true` shows every low battery in the house. Otherwise only the batteries under `entities` or with the `label` show. |
+| `hide_when_empty` | `true` | Folds the card away when there is nothing to show. `false` keeps it, with the weather and the next events. |
+| `vertical` | `false` | `true` puts the icon above the text, as on a tile card. In a sections view, the card can then shrink to 3 columns instead of 6. |
 | `rotate` | `8` | The seconds the card shows each entry. At `0`, it turns only by hand. |
 | `slide` | `up` | Whether the text slides `up` or to the `side` when the card turns. A swipe always slides it sideways. |
 | `audience` | | Who sees which entries, see [Who sees what](#who-sees-what) |
@@ -220,20 +223,19 @@ The card knows people by the user linked to them under [People](https://my.home-
 
 ### Entity
 
-An entry under `entities` is an entity ID, or a map with `entity` and these options.
+An entry under `entities` is an entity ID, or a map with `entity` and these options. An entity listed twice counts once.
 
 | Option | Description |
 | --- | --- |
-| `type` | The kind, from the table under [Entities](#entities). Without it, the card works it out. |
+| `type` | The kind, see [Entities](#entities). Without it, the card works it out. |
 | `attribute` | The attribute to show, like `next_due` or `book.title`. A plain value becomes the title. |
-| `name` | A name in place of the entity's name |
+| `name` | A name in place of the entity's name. A calendar still leads with its event, and a warning with its headline. |
 | `icon` | An icon in place of the entity's icon |
-| `color` | A theme color like `green`, as on a tile, or any CSS color. Critical entries stay red, and warnings stay orange. |
+| `color` | A theme color like `green`, as on a tile, or any CSS color |
 | `image` | A picture from an attribute, or a URL, in place of the entity's own |
 | `background` | `true` shows the picture blurred behind the card while this entry is on show. |
-| `before` | How long ahead the entry shows, see [Before and after](#before-and-after) |
-| `after` | How long the entry stays, see [Before and after](#before-and-after) |
-| `tap_action` | What a tap on the entry does. By default, it opens the entity. |
+| `before`, `after` | How long ahead the entry shows, and how long it stays, see [Before and after](#before-and-after) |
+| `tap_action` | What a tap on the entry does. By default, it opens the entity, and `action: none` turns it off. |
 | `visibility` | Conditions that must all hold, see [Conditions](#conditions) |
 | `actions` | Buttons of one's own, each with a `label` and a `tap_action`. Only in YAML. |
 
@@ -254,18 +256,18 @@ An entry under `infos` is an entity ID, or a map with `entity` and these options
 
 | Option | Description |
 | --- | --- |
-| `name`, `icon`, `color`, `show_entity_picture` | As on a tile card. Without a name, a calendar leads with its event and a weather entity with the time. |
+| `name`, `icon`, `color`, `show_entity_picture` | As on a tile card |
 | `show_battery` | `true` adds the battery of the entity's device, in the color of its level. |
-| `state_content`, `time_format` | What the second line shows, like `[temperature, state]` or `next_rising`. |
+| `state_content`, `time_format` | What the second line shows, like `[temperature, state]` or `next_rising`. `time_format` works on the closed card. |
 | `forecast_type` | `daily`, `hourly` or `twice_daily` adds a weather entity's forecast. |
-| `forecast_slots` | How many days or hours of the forecast show. The default is 1. |
+| `forecast_slots` | How many hours, days or half days of the forecast show. The default is 1. |
 | `show_current`, `show_forecast` | As on Home Assistant's weather forecast card. Both are on unless set to `false`. |
-| `tap_action`, `hold_action`, `double_tap_action` | By default, a tap opens the entity. A hold and a double tap work only on the closed card. |
+| `tap_action`, `hold_action`, `double_tap_action` | A tap opens the entity by default, from the list, or from the card while the info is alone. A hold and a double tap work on the closed card. |
 | `visibility` | Conditions that must all hold for the info to show |
 
 ## Styling
 
-Styles in `css` come after the card's own, so they win. They also reach the dialog.
+Styles in `css` come after the card's own, so a rule as specific as the card's wins, like `.row .title`. They reach the dialog too.
 
 ```yaml
 css: |
@@ -278,27 +280,43 @@ css: |
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `--origami-pad`, `--origami-gap` | `10px`, `10px` | The padding, and the space between icon and text |
-| `--origami-tile`, `--origami-icon` | `36px`, `24px` | The size of the icon area on the card, and of the icon |
+| `--origami-pad`, `--origami-gap` | `10px`, `10px` | The side padding of the card and its list, and the space between icon and text |
+| `--origami-tile`, `--origami-icon` | `36px`, `24px` | The size of the icon area on the card, and of every icon |
 | `--origami-row-tile` | `40px` | The size of the icon area in the list |
-| `--origami-radius` | `8px` | The corner radius of the rows |
+| `--origami-radius` | theme, `8px` | The corner radius of the rows |
 | `--origami-card-bg`, `--origami-row-bg` | theme, none | The card's and the rows' background |
 | `--origami-hover`, `--origami-focus` | light tint, theme | The hover tint and the keyboard focus ring |
 | `--origami-pulse-opacity` | `0.3` | How strongly the card pulses while an entry is critical. This also works in a theme. |
-| `--origami-max-height` | none | The tallest the card and its dialog get. A longer list scrolls inside. It's `25dvh` in the footer and `70vh` in the dialog. This also works in a theme. |
-| `--origami-bg-opacity`, `--origami-bg-blur` | `0.22` (`0.32` dark), `24px` | The opacity and blur of the background picture. These also work in a theme. |
-| `--state-person-*-color` | theme | The color of a zone on a person's badge, like `--state-person-gym-color`. Without it, home is green, another zone blue and away grey. |
-| `--ha-tile-*` | theme | The card follows the theme's tile variables. The icon and its ring take their shape from `--ha-tile-icon-border-radius`. |
-| `--ha-button-*` | theme | The buttons in the list follow the theme's button variables, like `--ha-button-border-radius`. |
-| `--ha-dialog-surface-background` | theme | The background of the dialog. In a theme, it colors every dialog of Home Assistant. |
+| `--origami-max-height` | none | The tallest the card and its dialog get, set on `:host`. A longer list scrolls inside. It's `25dvh` in the footer and `70vh` in the dialog. This also works in a theme. |
+| `--origami-bg-opacity`, `--origami-bg-blur` | `0.22` (`0.32` dark), `24px` | The opacity and blur of the background picture. These also work in a theme. Reduced transparency or more contrast in the system hides the picture. |
+| `--state-person-*-color` | theme | The color of a zone on a person's badge, with the zone's name in lower case and underscores, like `--state-person-gym-color`. A device tracker reads `--state-device_tracker-*-color`. |
+| `--ha-tile-*` | theme | The closed card's text follows the theme's tile variables. Every icon and its ring take their shape from `--ha-tile-icon-border-radius`. |
+| `--ha-button-height`, `--ha-button-border-radius`, `--ha-button-box-shadow` | theme | The buttons on the rows follow these, as Home Assistant's buttons do. |
+| `--ha-dialog-surface-background` | theme | Home Assistant's own variable for the background of its dialogs. In a theme, it colors all of them. |
 
 | Part | Classes |
 | --- | --- |
-| Card | `.head` with `.icon`, `.cycle` for the ring, `.badge` for the count, `.tile-badge`, `.title` and `.secondary` |
-| List | `.bar` with `.count`, the `.list` of `.row` elements and the `.foot` with `.clear` |
+| Card | `.head` with `.icon`, `.cycle` for the ring, `.badge` for the count, `.tile-badge`, `.title`, `.secondary` and `.chevron` |
+| List | `.bar` with `.count`, the `.list` of `.row` elements, and the `.foot-wrap` with **Dismiss all** in `.clear` |
 | Row | `.icon` with its `.tile-badge`, `.title`, `.time`, `.dismiss`, `.message` with the `.battery`, and the `.actions` with `.action` buttons. The dialog uses the same classes. |
 | Dialog | `.heading` for the title at the top |
-| Row state | `.warn` or `.crit`, and the kind in `data-kind`, like `update`, `weather` or `group` |
+| Row state | `.warn` or `.crit`, `.link` on a row that opens something, `.open` on an unfolded one, and the kind in `data-kind`, like `update`, `weather`, `group` or `info` |
 | Background picture | `.backdrop` |
 
-The card speaks English and German. In other languages, it takes Home Assistant's own words where there are some.
+## Good to know
+
+**The card doesn't appear.** It folds away while there is nothing to show, but never while the dashboard is edited. `hide_when_empty: false` keeps it.
+
+**Rain and frost never appear.** The weather entity goes under `weather`, not `entities`, and needs an hourly or twice daily forecast. Frost also waits until it's above freezing.
+
+**A to-do list shows only a number.** It needs `type: todo` to show its items.
+
+**An entity from the label ignores its options.** Options need the entity under `entities` too.
+
+**A rule under `audience` does nothing.** Rules don't apply while the dashboard is edited, and they leave infos alone.
+
+**A dismissed entry still shows on another device.** Only notifications, repairs and an admin's updates are dismissed everywhere. Everything else stays dismissed in one browser.
+
+**A style in `css` changes nothing.** The card's own rule is more specific. Write `.row .title` rather than `.title`, or set a variable.
+
+**The texts are in English.** The card speaks English and German. Other languages get Home Assistant's own words where it has them, and English for the rest.

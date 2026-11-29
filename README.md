@@ -36,7 +36,7 @@ Without HACS, copy [`dist/origami-notifications.js`](https://github.com/hazymorn
 1. Edit a dashboard and add the **Origami Notifications** card.
 2. Pick the entities to watch, or a label that marks them.
 
-Notifications, updates and repairs need no setup. The visual editor covers every option except `actions`, which go in YAML.
+Notifications and updates need no setup, and admins also see repairs. The visual editor covers every option except `actions`, which go in YAML.
 
 </details>
 
@@ -63,7 +63,7 @@ Each recipe is a whole card for the code editor.
 
 <br>
 
-Every entity with the label Notify is watched, and the card works out what each one is. The weather adds rain and frost, and every low battery joins in.
+Every entity labelled Notify is watched, and the card works out what each one is. The weather warns of rain, snow and frost, and every low battery joins in.
 
 ```yaml
 type: custom:origami-notifications
@@ -101,7 +101,7 @@ entities:
 
 <br>
 
-Two open windows share one row named after their rooms, and rain ahead turns orange while they're open. The doorbell shows the camera's picture and a button for the door. Whoever comes or goes shows for an hour.
+Two open windows share a row named after their rooms. Rain ahead turns orange while a window is open. The doorbell shows the camera's picture for 10 minutes, with a button for the door. Whoever comes or goes shows for an hour.
 
 ```yaml
 type: custom:origami-notifications
@@ -130,7 +130,7 @@ entities:
 
 <br>
 
-The next event shows two hours ahead, chores on their due day and the bins from noon the day before. The phone's alarm shows in the 12 hours before it rings.
+The next event shows two hours ahead, chores from their due day and the bins from noon the day before. The phone's alarm shows in the 12 hours before it rings.
 
 ```yaml
 type: custom:origami-notifications
@@ -174,7 +174,7 @@ audience:
 
 <br>
 
-When all is quiet, the card stays. It turns through where Anna is, the next sunrise, the weather now and ahead, and the next family event. The attic only shows above 28 degrees.
+The card stays when all is quiet. After the entries, it turns through Anna, the sunrise, the weather now and ahead, and the next family event. The attic shows only above 28 degrees.
 
 ```yaml
 type: custom:origami-notifications
@@ -207,22 +207,11 @@ infos:
 
 <img width="800" alt="The card in different sizes in light and dark mode, with a recipe picture, a pizza timer, an oven, an open door, smoke and a robot vacuum" src="https://raw.githubusercontent.com/hazymorning/origami_notifications/main/images/sizes.webp">
 
-The card needs half the width of a section, or a quarter with `vertical: true`. In the footer of a sections view, it stays at the bottom of the screen. It follows the theme, here [Origami](https://github.com/hazymorning/origami).
+The card can shrink to half a section's width, or a quarter with `vertical: true`. In a sections view's footer, it stays at the bottom and takes at most a quarter of the screen. It follows the theme, here [Origami](https://github.com/hazymorning/origami).
 
 </details>
 
-<details>
-<summary><b>Troubleshooting</b></summary>
-
-<br>
-
-**The card doesn't appear.** It hides while there is nothing to show, but never while the dashboard is edited.
-
-**Rain and frost never appear.** The weather entity goes under `weather`, and it needs an hourly or twice daily forecast.
-
-**A dismissed entry still shows on another device.** Most dismissals stay in the browser they were made in.
-
-</details>
+When something doesn't show as expected, [Good to know](REFERENCE.md#good-to-know) has the answer.
 
 ## License
 
