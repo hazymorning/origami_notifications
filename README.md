@@ -22,7 +22,7 @@ Origami Notifications is a Home Assistant card for whatever needs attention righ
 
 <br>
 
-Origami Notifications needs Home Assistant 2026.4 or newer. Download it in HACS with the button above and reload the page.
+Origami Notifications needs Home Assistant 2026.4 or newer. Download it in HACS with the button above and reload the page. If HACS asks to add the repository first, select **Add**.
 
 Without HACS, copy [`dist/origami-notifications.js`](https://github.com/hazymorning/origami_notifications/blob/main/dist/origami-notifications.js) to `/config/www`. Add `/local/origami-notifications.js` as a **JavaScript module** under [Resources](https://my.home-assistant.io/redirect/lovelace_resources/) and reload the page.
 
@@ -207,7 +207,7 @@ infos:
 
 <img width="800" alt="The card in different sizes in light and dark mode, with a recipe picture, a pizza timer, an oven, an open door, smoke and a robot vacuum" src="https://raw.githubusercontent.com/hazymorning/origami_notifications/main/images/sizes.webp">
 
-The card can shrink to half a section's width, or a quarter with `vertical: true`. In a sections view's footer, it stays at the bottom and takes at most a quarter of the screen. It follows the theme, here [Origami](https://github.com/hazymorning/origami).
+The card can shrink to half a section's width, or a quarter with `vertical: true`. In a sections view's footer, it stays at the bottom and takes at most a quarter of the screen. It follows the theme, here [Origami](https://github.com/hazymorning/origami), and looks like a tile card with the default one.
 
 </details>
 

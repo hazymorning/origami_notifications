@@ -36,7 +36,7 @@ The card takes the first row of this table that fits an entity. `type` picks one
 | Timer, `timer` | While it runs, counting down by the second, or while it's paused. Buttons pause, resume and cancel it. |
 | Entity with an attribute holding a `name` or `title` plus a `description`, `summary` or picture, `attribute` | In any state, like the recipe in the pictures. It comes back when its text changes. |
 | Event, `event` | For a day after it fires. Its picture, or that of a camera or image on its device, becomes the icon. |
-| Person or device tracker, `presence` | For an hour after it arrives in a zone or leaves one, with the zone on a badge. The moves come from Home Assistant's history, so a restart is no move. |
+| Person or device tracker, `presence` | For an hour after it arrives in a zone or leaves one, with its picture and the zone on a badge. The moves come from Home Assistant's history, so a restart is no move. |
 | Zone, `presence` | For an hour after a person arrives in it or leaves it. Device trackers don't count here. |
 | Lock, cover, valve, vacuum, lawn mower or siren, `device` | While Home Assistant counts it as active, like an unlocked lock. A button locks, closes, docks or turns it off where the device supports it, and asks before closing. |
 | The Android app's next alarm, `next_alarm` | In the 12 hours before it rings. |
@@ -59,7 +59,7 @@ Critical entries pulse red and come first, and warnings turn orange. Everything 
 
 ### Before and after
 
-`before` sets how long ahead an entry shows, for calendars, bins, the next alarm, countdowns and to-do lists. `after` sets how long it stays, for events, people, device trackers and zones. Both take minutes, hours and minutes in quotes like `"1:30"`, or `days`, `hours`, `minutes` and `seconds`.
+`before` sets how long ahead an entry shows, for calendars, bins, the next alarm, countdowns and to-do lists. `after` sets how long it stays, for events, people, device trackers and zones. Both take minutes, hours and minutes in quotes like `"1:30"` or with seconds like `"1:30:00"`, or `days`, `hours`, `minutes` and `seconds`.
 
 ```yaml
 entities:
@@ -72,7 +72,7 @@ entities:
 
 ### Conditions
 
-With `visibility`, an entity shows only while all its conditions hold. A condition without an entity checks the entry's own. Conditions from automations, like `sun` or `template`, work too, and Home Assistant checks them. A `time` condition takes the dashboard's form, with `weekdays`. A plain entity or a battery with conditions shows whenever they hold, unless it's unknown or unavailable.
+With `visibility`, an entity shows only while all its conditions hold. These are the conditions of the dashboard's visibility tab, like `state`, `numeric_state`, `screen`, `user` or `time`. A condition without an entity checks the entry's own. Conditions from automations, like `sun` or `template`, work too, and Home Assistant checks them. A `time` condition takes the dashboard's form, with `weekdays`. A plain entity or a battery with conditions shows whenever they hold, unless it's unknown or unavailable.
 
 ```yaml
 entities:
@@ -85,7 +85,7 @@ entities:
 
 ### Shared rows
 
-Two or more binary sensors of one device class that are on share one row, like "3 windows open". It names their areas, or else the sensors, up to four and then "+2". Low batteries share a row the same way. A sensor or battery with its own picture, `tap_action` or `actions` keeps its own row. People who arrive at the same place or leave always share one. A shared row counts once, and a tap on it opens nothing.
+Two or more binary sensors of one device class that are on share one row, like "3 windows open". It names their areas, or else the sensors, up to four and then "+2". Low batteries share a row the same way. A sensor or battery with its own picture, `tap_action` or `actions` keeps its own row. People who arrive at the same place or leave always share one, titled with the place and naming them. A shared row counts once, and a tap on it opens nothing.
 
 ## The card
 
@@ -96,7 +96,7 @@ The closed card shows one entry or info at a time. A ring around the icon fills 
 | Turning | Every 8 seconds, the text slides up and blurs as the next one springs in. `rotate` sets the seconds and `slide: side` the direction. With `rotate: 0`, there's no ring and no turning on its own, but a new first entry still shows. |
 | Order | Critical entries come first. The rest follow by time, closest to now first, and infos come last in their order. |
 | Something new | A new entry timed within 2 minutes of now, like a door that just opened, takes over right away. Screen readers read it out. Entities that are already on when the page loads don't count, but a notification from the last 2 minutes does. |
-| Critical entries | The card pulses red and turns only through critical entries, while the infos wait. The list still shows everything. |
+| Critical entries | The card pulses red and turns only through critical entries, while the infos wait. The list and the badge still count every entry. |
 | Many changes at once | The card shows the latest change once the entry on show has had 2 seconds. So a burst of changes shows as one. |
 | Long text | A line that doesn't fit scrolls sideways after a short pause. The turn waits for it, up to 10 seconds. |
 | Pauses | The card doesn't turn while it's pressed, while its list is open, or while the card or its browser tab is out of sight. Hovering doesn't pause it. |
@@ -106,7 +106,7 @@ The closed card shows one entry or info at a time. A ring around the icon fills 
 | Gesture | What happens |
 | --- | --- |
 | Tap | The list opens. When the list would hold just one thing that opens something, the tap opens it right away. |
-| Swipe sideways | It turns to the next or the previous entry. A short flick is enough. |
+| Swipe sideways | The text follows the finger and turns to the next or the previous entry. A short flick is enough, and the card goes on from there. |
 | Arrow keys | They turn the focused card. Enter or Space taps it, and Escape closes the list. |
 | Hold or double tap | On an info, these run its `hold_action` and `double_tap_action`. With a double tap action, every tap waits a moment. |
 
@@ -117,7 +117,7 @@ A tap shows every entry with its time, message and buttons, then the infos. A ca
 | Tap on | What happens |
 | --- | --- |
 | An entry | Its entity opens. A notification follows its link, a repair opens the repairs page, and a to-do item opens its list. `tap_action` replaces all this, and `action: none` turns the tap off. |
-| An entry whose message is cut off | All of the text shows, and the next tap folds it again. A tap on the icon opens the entry. |
+| An entry whose message is cut off | All of the text shows, and the next tap folds it again. A tap on the icon opens the entry. On an entry that opens nothing, a long title unfolds too. |
 | A shared row, or a notification without a link | Nothing opens. |
 | A button | It does what it says. Buttons from `actions` run their own `tap_action`. |
 | The cross | The entry is dismissed. |
@@ -257,7 +257,7 @@ An entry under `infos` is an entity ID, or a map with `entity` and these options
 | Option | Description |
 | --- | --- |
 | `name`, `icon`, `color`, `show_entity_picture` | As on a tile card |
-| `show_battery` | `true` adds the battery of the entity's device, in the color of its level. |
+| `show_battery` | `true` adds the battery of the entity's device to the second line, in the color of its level. |
 | `state_content`, `time_format` | What the second line shows, like `[temperature, state]` or `next_rising`. `time_format` works on the closed card. |
 | `forecast_type` | `daily`, `hourly` or `twice_daily` adds a weather entity's forecast. |
 | `forecast_slots` | How many hours, days or half days of the forecast show. The default is 1. |
@@ -289,7 +289,7 @@ css: |
 | `--origami-pulse-opacity` | `0.3` | How strongly the card pulses while an entry is critical. This also works in a theme. |
 | `--origami-max-height` | none | The tallest the card and its dialog get, set on `:host`. A longer list scrolls inside. It's `25dvh` in the footer and `70vh` in the dialog. This also works in a theme. |
 | `--origami-bg-opacity`, `--origami-bg-blur` | `0.22` (`0.32` dark), `24px` | The opacity and blur of the background picture. These also work in a theme. Reduced transparency or more contrast in the system hides the picture. |
-| `--state-person-*-color` | theme | The color of a zone on a person's badge, with the zone's name in lower case and underscores, like `--state-person-gym-color`. A device tracker reads `--state-device_tracker-*-color`. |
+| `--state-person-*-color` | theme | The color of a zone on a person's badge, with the zone's name in lower case and underscores, like `--state-person-gym-color`. Without it, home is green, another zone blue and away grey, as on a tile. A device tracker reads `--state-device_tracker-*-color`. |
 | `--ha-tile-*` | theme | The closed card's text follows the theme's tile variables. Every icon and its ring take their shape from `--ha-tile-icon-border-radius`. |
 | `--ha-button-height`, `--ha-button-border-radius`, `--ha-button-box-shadow` | theme | The buttons on the rows follow these, as Home Assistant's buttons do. |
 | `--ha-dialog-surface-background` | theme | Home Assistant's own variable for the background of its dialogs. In a theme, it colors all of them. |
@@ -297,7 +297,7 @@ css: |
 | Part | Classes |
 | --- | --- |
 | Card | `.head` with `.icon`, `.cycle` for the ring, `.badge` for the count, `.tile-badge`, `.title`, `.secondary` and `.chevron` |
-| List | `.bar` with `.count`, the `.list` of `.row` elements, and the `.foot-wrap` with **Dismiss all** in `.clear` |
+| List | `.bar` with `.count`, the `.list` of `.row` elements, and the `.foot-wrap` with its `.foot` line and **Dismiss all** in `.clear` |
 | Row | `.icon` with its `.tile-badge`, `.title`, `.time`, `.dismiss`, `.message` with the `.battery`, and the `.actions` with `.action` buttons. The dialog uses the same classes. |
 | Dialog | `.heading` for the title at the top |
 | Row state | `.warn` or `.crit`, `.link` on a row that opens something, `.open` on an unfolded one, and the kind in `data-kind`, like `update`, `weather`, `group` or `info` |
