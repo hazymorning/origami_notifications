@@ -43,7 +43,7 @@ The card takes the first row of this table that fits an entity. `type` picks one
 | Sensor with a time, `countdown` | Until the time comes, rounded to the minute. A sensor with a duration needs `type: countdown`. |
 | To-do list, only with `type: todo` | Each item on its due day or once it's overdue, with a **Done** button where the list allows it. Items without a due date never show. |
 | Any entity, only with `type: picture` | The state as the title and the entity's picture as the icon. |
-| Battery, as a sensor or a binary sensor, `battery` | At 20 % or less unless the device's charging sensor is on, or while the binary sensor says low, as in Home Assistant's maintenance view. |
+| Battery, as a sensor or a binary sensor, `battery` | At 20 % or less, as in Home Assistant's maintenance view, unless the device's charging sensor is on. A binary sensor shows while it says low. |
 | Anything else, `generic` | While it's on or active, or above 0. With `type: generic` or `type: picture`, in any state except off, idle, none, 0, unknown and unavailable. |
 
 A to-do list without `type: todo` shows as one entry with the number of open items. A lock that asks for a code gets no button, since the card can't ask for one.
@@ -55,7 +55,7 @@ Critical entries pulse red and come first, and warnings turn orange. Everything 
 | Level | Entries |
 | --- | --- |
 | Critical | A binary sensor for smoke, gas, carbon monoxide, moisture, heat or safety while it's on. A triggered alarm panel, a siren that's on, and critical repairs and errors. A DWD warning from level 3, and a severe or extreme one of NINA, Meteoalarm and the like. |
-| Warning | A binary sensor for a problem, tamper, battery or sound. A pending or arming alarm panel, an alert, a jammed lock, a vacuum or mower with an error, a low battery, the other repairs and the other weather warnings except minor ones. Rain while a window is open. |
+| Warning | A binary sensor for a problem, tamper, battery or sound. A pending or arming alarm panel, an alert, a jammed lock, and a vacuum or mower with an error. A low battery, the other repairs, and weather warnings that are neither critical nor minor. Rain while a window is open. |
 
 ### Before and after
 
